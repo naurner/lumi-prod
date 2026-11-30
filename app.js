@@ -74,6 +74,14 @@
   $("steps").innerHTML = P.steps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("");
   $("faqList").innerHTML = P.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
+  // ---------- О нас ----------
+  const A = P.about;
+  if (A) {
+    $("aboutTitle").textContent = A.title;
+    $("aboutText").textContent = A.text;
+    $("aboutTeam").innerHTML = A.team.map((m) => `<li><strong>${esc(m.name)}</strong><span>${esc(m.role)}</span></li>`).join("");
+  } else $("about").hidden = true;
+
   // ---------- Контакты ----------
   const K = P.contacts;
   const wa = (text) => `https://wa.me/${K.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
