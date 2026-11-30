@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUMI Prod — фото и видео в Бишкеке</title>
+  <meta name="description" content="Фото- и видеосъёмка мероприятий, портретов, еды, товаров и интерьеров в Бишкеке. Фотограф, видеограф и дрон — одна команда.">
+  <meta property="og:title" content="LUMI Prod — фото и видео в Бишкеке">
+  <meta property="og:description" content="Мероприятия, портреты, еда, предметка, интерьеры. Фотограф, видеограф и дрон.">
+  <meta property="og:image" content="https://prod.lumi.kg/img/work/ev-party-group.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <div class="watermark" aria-hidden="true"><span>L</span><span>U</span><span>M</span><span>I</span></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="logo" href="#top" aria-label="LUMI Prod — наверх"><img src="img/logo.svg" alt="LUMI" width="104" height="46"><span class="logo__tag">Prod</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Разделы">
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#prices">Цены</a>
+        <a href="#process">Как работаем</a>
+        <a href="#faq">Вопросы</a>
+        <a class="nav__ext" id="navVinetka" href="https://lumi.kg/">Выпускные альбомы ↗</a>
+      </nav>
+      <a class="btn btn--small nav__cta" href="#request"><span class="nav__cta-long">Оставить заявку</span><span class="nav__cta-short">Заявка</span></a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="eyebrow">Фото · видео · дрон — Бишкек</p>
+        <h1>Фото и видео для событий и бизнеса</h1>
+        <p class="lead">Мероприятия, портреты, еда, товары и интерьеры. Одна команда — от брифа до готовой галереи за неделю.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#request">Обсудить съёмку</a>
+          <a class="btn btn--ghost" href="#portfolio">Смотреть работы</a>
+        </div>
+      </div>
+      <div class="hero__collage" id="heroCollage"></div>
+      <ul class="advantages" id="advantages"></ul>
+    </section>
+
+    <section class="section wrap" id="services">
+      <div class="head">
+        <h2>Что снимаем</h2>
+        <p>Выберите направление — подберём фотографа, свет и формат под вашу задачу.</p>
+      </div>
+      <div class="services" id="serviceList"></div>
+    </section>
+
+    <section class="section wrap" id="portfolio">
+      <div class="head">
+        <h2>Портфолио</h2>
+        <p>Наши недавние съёмки. Нажмите на фото, чтобы посмотреть крупнее.</p>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Фильтр портфолио"></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="more"><button class="btn btn--ghost" type="button" id="moreBtn">Показать ещё</button></div>
+      <div id="videoBlock" hidden>
+        <h3 class="video__title">Видео</h3>
+        <div class="videos" id="videos"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="prices">
+      <div class="head">
+        <h2>Цены</h2>
+        <p>Точную сумму зафиксируем в договоре до съёмки.</p>
+      </div>
+      <div class="events" id="priceList"></div>
+      <p class="prices__note" id="pricesNote"></p>
+    </section>
+
+    <section class="section wrap" id="process">
+      <div class="head">
+        <h2>Как мы работаем</h2>
+        <p>Четыре шага от заявки до готовой галереи.</p>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="section wrap request" id="request">
+      <div class="request__intro">
+        <h2>Обсудим съёмку</h2>
+        <p class="request__lead">Ни к чему не обязывает: перезвоним, уточним задачу и назовём точную стоимость.</p>
+        <ol class="request__next">
+          <li>Перезвоним в течение дня</li>
+          <li>Подберём формат под задачу и бюджет</li>
+          <li>Закрепим за вами дату</li>
+        </ol>
+      </div>
+      <form class="form" id="requestForm" novalidate>
+        <div class="form__field">
+          <label for="f-name">Имя</label>
+          <input id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="form__err" id="f-name-err"></p>
+        </div>
+        <div class="form__field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+996 700 123 456" aria-describedby="f-phone-err">
+          <p class="form__err" id="f-phone-err"></p>
+        </div>
+        <div class="form__field">
+          <label for="f-service">Что снимаем</label>
+          <select id="f-service" name="service"></select>
+        </div>
+        <div class="form__field">
+          <label for="f-date">Дата <span class="form__opt">необязательно</span></label>
+          <input id="f-date" name="date" placeholder="Например, 20 декабря">
+        </div>
+        <div class="form__field form__wide">
+          <label for="f-comment">Коротко о задаче <span class="form__opt">необязательно</span></label>
+          <textarea id="f-comment" name="comment" rows="3" maxlength="280" placeholder="Корпоратив на 60 гостей, нужен фотограф и видео на 4 часа"></textarea>
+        </div>
+        <label class="hp" aria-hidden="true">Сайт<input name="website" id="f-website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn form__wide" type="submit" id="formSubmit">Отправить заявку</button>
+        <p class="form__error form__wide" id="formError" role="alert"></p>
+        <p class="form__legal form__wide">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+      <div class="form form--done" id="formDone" hidden tabindex="-1">
+        <h3>Заявка отправлена</h3>
+        <p>Перезвоним в течение дня. Если удобнее — напишите нам в WhatsApp или Instagram.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="faq">
+      <div class="head">
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </section>
+
+    <section class="section wrap">
+      <div class="cta-final">
+        <div>
+          <h2>Нужны выпускные альбомы?</h2>
+          <p>Школьные альбомы и виньетки под ключ — съёмка, дизайн и печать. Это тоже мы.</p>
+        </div>
+        <div class="cta-final__actions">
+          <a class="btn" id="vinetkaCta" href="https://lumi.kg/">Перейти на lumi.kg</a>
+          <a class="btn btn--ghost" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer__brand">
+      <span class="logo logo--footer"><img src="img/logo.svg" alt="LUMI" width="136" height="60"><span class="logo__tag">Prod</span></span>
+      <p id="footerCity"></p>
+    </div>
+    <nav class="footer__nav" aria-label="Разделы сайта">
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#request">Заявка</a>
+      <a id="footerVinetka" href="https://lumi.kg/">Выпускные альбомы — lumi.kg</a>
+    </nav>
+    <div class="footer__contacts">
+      <a id="footerPhone"></a>
+      <a id="footerWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="footerIg" target="_blank" rel="noopener"></a>
+      <a id="footerEmail"></a>
+    </div>
+    <p class="footer__copy" id="footerCopy"></p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+    <img id="lightboxImg" alt="">
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Следующее фото">›</button>
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <script src="content.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

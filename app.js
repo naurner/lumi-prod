@@ -1,0 +1,231 @@
+(() => {
+  const P = window.PROD;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => Math.round(n).toLocaleString("ru-RU") + " " + P.currency;
+
+  // ---------- Главный экран ----------
+  $("heroCollage").innerHTML = P.hero
+    .map((h, i) => `<img class="hero__ph hero__ph--${i + 1}" src="${esc(h.img)}" alt="${esc(h.label)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`)
+    .join("");
+  $("advantages").innerHTML = P.advantages.map((a) => `<li><strong>${esc(a.title)}</strong><span>${esc(a.text)}</span></li>`).join("");
+
+  // ---------- Услуги ----------
+  $("serviceList").innerHTML = P.services
+    .map((s) => `<article class="svc">
+        <div class="svc__ph"><img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy"></div>
+        <div class="svc__body">
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+          <p class="svc__price">${s.price ? `от ${money(s.price)} <small>${esc(s.unit || "")}</small>` : "Цена — по задаче"}</p>
+          <a class="svc__link" href="#request" data-service="${esc(s.id)}">Заказать →</a>
+        </div>
+      </article>`)
+    .join("");
+
+  // ---------- Портфолио ----------
+  let current = "all";
+  let expanded = false;
+  const PAGE = 16; // столько фото видно сразу, остальные — по кнопке «Показать ещё»
+  let shown = [];
+  $("filters").innerHTML = P.categories
+    .filter((c) => c.id === "all" || P.portfolio.some((p) => p.cat === c.id))
+    .map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === "all"}">${esc(c.name)}</button>`)
+    .join("");
+  function renderGallery() {
+    shown = P.portfolio.filter((p) => current === "all" || p.cat === current);
+    const visible = expanded ? shown : shown.slice(0, PAGE);
+    $("moreBtn").hidden = visible.length >= shown.length;
+    $("gallery").innerHTML = visible
+      .map((p, i) => `<button class="gal" data-i="${i}" aria-label="${esc(p.label)}"><img src="${esc(p.img)}" alt="${esc(p.label)}" loading="lazy"></button>`)
+      .join("");
+    document.querySelectorAll("#filters button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === current));
+  }
+  $("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    current = b.dataset.cat;
+    expanded = false;
+    renderGallery();
+  });
+  $("gallery").addEventListener("click", (e) => {
+    const b = e.target.closest(".gal");
+    if (b) openLightbox(+b.dataset.i);
+  });
+  $("moreBtn").addEventListener("click", () => {
+    expanded = true;
+    renderGallery();
+  });
+  renderGallery();
+
+  // Видео
+  const ytId = (url) => (url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+  const videos = (P.videos || []).filter((v) => v.video && ytId(v.video));
+  $("videos").innerHTML = videos
+    .map((v) => `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(v.video)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe><figcaption>${esc(v.title)}</figcaption></figure>`)
+    .join("");
+  $("videoBlock").hidden = !videos.length;
+
+  // ---------- Цены, шаги, вопросы ----------
+  $("priceList").innerHTML = P.prices
+    .map((e) => `<article class="ev"><h3>${esc(e.title)}</h3><p class="ev__price">${money(e.price)} <small>${esc(e.unit)}</small></p><p class="ev__text">${esc(e.text)}</p></article>`)
+    .join("");
+  $("pricesNote").textContent = P.pricesNote || "";
+  $("steps").innerHTML = P.steps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("");
+  $("faqList").innerHTML = P.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+
+  // ---------- Контакты ----------
+  const K = P.contacts;
+  const wa = (text) => `https://wa.me/${K.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
+  $("waLink").href = wa("Здравствуйте! Хочу обсудить съёмку.");
+  $("footerCity").textContent = `Фото- и видеосъёмка мероприятий и бизнеса. ${K.city}`;
+  $("footerPhone").href = `tel:+${K.whatsapp}`;
+  $("footerPhone").textContent = K.phoneDisplay;
+  $("footerWa").href = wa();
+  $("footerIg").href = `https://instagram.com/${K.instagram}`;
+  $("footerIg").textContent = `@${K.instagram}`;
+  $("footerEmail").href = `mailto:${K.email}`;
+  $("footerEmail").textContent = K.email;
+  $("footerCopy").textContent = `© ${new Date().getFullYear()} LUMI Prod`;
+  ["navVinetka", "vinetkaCta", "footerVinetka"].forEach((id) => ($(id).href = P.vinetkaSite));
+
+  // ---------- Заявка ----------
+  const serviceName = (id) => (P.services.find((s) => s.id === id) || {}).title || "Пока не знаю";
+  $("f-service").innerHTML =
+    P.services.map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("") + `<option value="">Пока не знаю</option>`;
+
+  document.addEventListener("click", (e) => {
+    const pick = e.target.closest("[data-service]");
+    if (!pick) return;
+    $("f-service").value = pick.dataset.service;
+    focusForm();
+  });
+
+  const rules = {
+    name: (v) => (v ? "" : "Как к вам обращаться?"),
+    phone: (v) => (v.replace(/\D/g, "").length >= 9 ? "" : "Нужен номер, по которому можно перезвонить"),
+  };
+  let submitted = false;
+  function checkField(input) {
+    const msg = rules[input.name](input.value.trim());
+    $(`f-${input.name}-err`).textContent = msg;
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  Object.keys(rules).forEach((name) => {
+    const input = $("requestForm")[name];
+    input.addEventListener("input", () => submitted && checkField(input));
+    input.addEventListener("blur", () => input.value.trim() && checkField(input));
+  });
+
+  $("requestForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    submitted = true;
+    const invalid = Object.keys(rules).map((n) => f[n]).filter((input) => !checkField(input));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    $("formError").textContent = "";
+    const service = serviceName(f.service.value);
+    const date = f.date.value.trim();
+    const comment = f.comment.value.trim();
+    // Та же CRM-таблица, что у lumi.kg. Её Apps Script ждёт поля школы и класса —
+    // кладём туда направление и дату, а в «Пакет» — пометку, что заявка с LUMI Prod.
+    const payload = {
+      name: f.name.value.trim(),
+      phone: f.phone.value.trim(),
+      school: "LUMI Prod — " + service,
+      grade: date || "дата не указана",
+      count: "",
+      type: "LUMI Prod (prod.lumi.kg)",
+      estimate: comment,
+      website: f.website.value,
+    };
+    const btn = $("formSubmit");
+    btn.disabled = true;
+    btn.textContent = "Отправляем…";
+    try {
+      if (!P.crmEndpoint) throw new Error("crmEndpoint не задан в content.js");
+      // text/plain — без CORS-preflight, который Apps Script не поддерживает.
+      const res = await fetch(P.crmEndpoint, { method: "POST", body: JSON.stringify(payload) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "CRM отклонила заявку");
+      f.hidden = true;
+      $("formDone").hidden = false;
+      $("formDone").focus();
+    } catch (err) {
+      console.error(err);
+      $("formError").innerHTML =
+        `Не получилось отправить заявку. Попробуйте ещё раз или <a href="${wa("Здравствуйте! Хочу заказать съёмку: " + service + (date ? ", " + date : ""))}" target="_blank" rel="noopener">напишите нам в WhatsApp</a>.`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Отправить заявку";
+    }
+  });
+
+  function focusForm() {
+    const f = $("requestForm");
+    const first = ["name", "phone"].map((n) => f[n]).find((i) => !i.value.trim()) || f.comment;
+    setTimeout(() => first.focus({ preventScroll: true }), 400);
+  }
+
+  // ---------- Лайтбокс с листанием ----------
+  const lb = $("lightbox");
+  let lbIndex = 0;
+  function showLb(i) {
+    lbIndex = (i + shown.length) % shown.length;
+    const p = shown[lbIndex];
+    $("lightboxImg").src = p.img;
+    $("lightboxImg").alt = p.label;
+    $("lightboxCaption").textContent = `${p.label} · ${lbIndex + 1} / ${shown.length}`;
+  }
+  function openLightbox(i) {
+    showLb(i);
+    lb.showModal();
+  }
+  $("lbPrev").addEventListener("click", () => showLb(lbIndex - 1));
+  $("lbNext").addEventListener("click", () => showLb(lbIndex + 1));
+  $("lightboxClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => e.target === lb && lb.close());
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showLb(lbIndex - 1);
+    if (e.key === "ArrowRight") showLb(lbIndex + 1);
+  });
+  let touchX = null;
+  lb.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) showLb(lbIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+
+  // ---------- Мобильное меню ----------
+  const burger = $("burger");
+  burger.addEventListener("click", () => {
+    const open = burger.getAttribute("aria-expanded") !== "true";
+    burger.setAttribute("aria-expanded", open);
+    document.body.classList.toggle("menu-open", open);
+  });
+  const closeMenu = () => {
+    burger.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+  };
+  $("navLinks").addEventListener("click", (e) => e.target.closest("a") && closeMenu());
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
+
+  // ---------- Текущий раздел в меню ----------
+  const navLinks = [...document.querySelectorAll("#navLinks a[href^='#']")];
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) => entries.forEach((en) => {
+        if (en.isIntersecting) navLinks.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + en.target.id));
+      }),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    navLinks.map((a) => document.querySelector(a.hash)).filter(Boolean).forEach((s) => spy.observe(s));
+  }
+})();
