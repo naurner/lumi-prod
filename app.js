@@ -12,13 +12,15 @@
 
   // ---------- Услуги ----------
   $("serviceList").innerHTML = P.services
-    .map((s) => `<article class="svc">
+    .map((s) => `<article class="svc${s.href ? " svc--ext" : ""}">
         <div class="svc__ph"><img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy"></div>
         <div class="svc__body">
           <h3>${esc(s.title)}</h3>
           <p>${esc(s.text)}</p>
-          <p class="svc__price">${s.price ? `от ${money(s.price)} <small>${esc(s.unit || "")}</small>` : "Цена — по задаче"}</p>
-          <a class="svc__link" href="#request" data-service="${esc(s.id)}">Заказать →</a>
+          ${s.href ? "" : `<p class="svc__price">${s.price ? `от ${money(s.price)} <small>${esc(s.unit || "")}</small>` : "Цена — по задаче"}</p>`}
+          ${s.href
+            ? `<a class="btn btn--ghost btn--small svc__ext" href="${esc(s.href)}">${esc(s.linkText || "Подробнее ↗")}</a>`
+            : `<a class="svc__link" href="#request" data-service="${esc(s.id)}">Заказать →</a>`}
         </div>
       </article>`)
     .join("");
@@ -100,7 +102,7 @@
   // ---------- Заявка ----------
   const serviceName = (id) => (P.services.find((s) => s.id === id) || {}).title || "Пока не знаю";
   $("f-service").innerHTML =
-    P.services.map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("") + `<option value="">Пока не знаю</option>`;
+    P.services.filter((s) => !s.href).map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("") + `<option value="">Пока не знаю</option>`;
 
   document.addEventListener("click", (e) => {
     const pick = e.target.closest("[data-service]");

@@ -255,9 +255,19 @@ main, .footer { position: relative; z-index: 1; }
 .svc__price small { font: 400 13px var(--body); color: var(--muted); }
 .svc__link { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; width: fit-content; }
 .svc__link:hover { color: var(--teal); }
+/* Карточка «Выпускные альбомы» — на всю ширину, ведёт на lumi.kg */
+.svc--ext { grid-column: 1 / -1; flex-direction: row; border-color: #6cc4c94d; background: radial-gradient(120% 140% at 0% 0%, #0f3539, var(--surface) 60%); }
+.svc--ext .svc__ph { flex: 0 0 42%; aspect-ratio: 3 / 2; }
+.svc--ext .svc__body { justify-content: center; padding: clamp(20px, 4vw, 40px); }
+.svc--ext h3 { font-size: clamp(20px, 2.4vw, 28px); }
+.svc--ext p { max-width: 30em; }
+.svc__ext { margin-top: 10px; width: fit-content; }
 @media (max-width: 1000px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) {
   .services { gap: 10px; }
+  .svc--ext { flex-direction: column; }
+  .svc--ext .svc__ph { flex: none; aspect-ratio: 3 / 2; }
+  .svc--ext .svc__body > p:first-of-type { display: block; }
   .svc__ph { aspect-ratio: 1; }
   .svc__body { padding: 12px 12px 14px; gap: 4px; }
   .svc h3 { font-size: 15px; }
