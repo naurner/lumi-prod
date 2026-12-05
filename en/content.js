@@ -17,7 +17,7 @@ window.PROD = {
     email: "lumiprod2026@gmail.com",
     city: "Bishkek, Kyrgyzstan",
   },
-  analytics: { yandexMetrika: "", googleAnalytics: "" },
+  analytics: { googleAnalytics: "" },
   vinetkaSite: "https://lumi.kg/",
 
   // Interface labels (the Russian ones are defaults in app.js).
@@ -137,6 +137,7 @@ window.PROD = {
     { q: "How many photos will we get?", a: "It depends on the length and format. We give an estimate when you send a request; for studio and product shoots the number of shots is agreed in advance." },
     { q: "How do you deliver the files?", a: "Via a link to an online gallery: view, download everything and share it with your guests." },
     { q: "How does payment work?", a: "A prepayment reserves the date; terms are fixed in the contract. Cash or bank transfer." },
+    { q: "Do you speak English?", a: "Yes, we can work with you in English — message us on WhatsApp, Telegram or by email." },
     { q: "Can you shoot an interior from the air?", a: "Yes, drone aerial shots on request. We prepare photos that meet Booking and Airbnb requirements." },
     { q: "Do you work outside Bishkek?", a: "Yes. Travel outside the city is priced separately." },
     { q: "Can we book photo and video together?", a: "Yes, and it is more convenient: a photographer and videographer from one team don't get in each other's shots." },

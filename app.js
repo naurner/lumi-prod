@@ -16,16 +16,8 @@
   const big = (p) => (P.assetBase || "") + p;
   const small = (p) => big(p.replace("img/work/", "img/work/s/"));
 
-  // ---------- Аналитика: включается, когда в content.js вписаны номера счётчиков ----------
+  // ---------- Google Analytics: включается, когда в content.js вписан ID ----------
   const AN = P.analytics || {};
-  if (AN.yandexMetrika) {
-    (function (m, e, t, r, i, k, a) {
-      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
-      m[i].l = 1 * new Date();
-      k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
-    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-    ym(AN.yandexMetrika, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-  }
   if (AN.googleAnalytics) {
     const g = document.createElement("script");
     g.async = true;
@@ -39,7 +31,6 @@
   // Цели: заявка, клик в WhatsApp / Telegram / телефон, переход на lumi.kg.
   const goal = (name) => {
     try {
-      if (AN.yandexMetrika && window.ym) ym(AN.yandexMetrika, "reachGoal", name);
       if (AN.googleAnalytics && window.gtag) gtag("event", name);
     } catch (e) {}
   };

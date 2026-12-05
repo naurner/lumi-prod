@@ -19,9 +19,9 @@ window.PROD = {
     email: "lumiprod2026@gmail.com",
     city: "Бишкек",
   },
-  // Аналитика: впишите номер счётчика Яндекс.Метрики и/или ID Google Analytics (G-XXXXXXX).
+  // Аналитика: ID Google Analytics (G-XXXXXXX).
   // Пусто — счётчик не подключается. Цели: lead, whatsapp, telegram, phone, to_vinetka.
-  analytics: { yandexMetrika: "", googleAnalytics: "" },
+  analytics: { googleAnalytics: "" },
 
   // Сайт выпускных альбомов — ссылка в шапке и подвале.
   vinetkaSite: "https://lumi.kg/",
