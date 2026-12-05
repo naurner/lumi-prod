@@ -1,6 +1,8 @@
 // Всё, что меняется на сайте LUMI Prod, — здесь. Вёрстку трогать не нужно.
 //
-// Фото: положите файл в img/work/ и впишите путь в поле img.
+// Фото: в img/work/ лежат большие .webp (1600px), в img/work/s/ — маленькие (720px) с тем же именем.
+// Новое фото: положите обе версии и впишите путь к большой в поле img.
+// Английская версия сайта — en/content.js: текст меняйте в обоих файлах.
 // Видео: впишите ссылку на YouTube в videos[].video — пока все пустые, блок скрыт.
 // price: число — показывается «от N сом», пустое — «по запросу».
 
@@ -10,20 +12,26 @@ window.PROD = {
 
   contacts: {
     whatsapp: "996506707767",
+    // Telegram: username без @ или номер с плюсом (t.me/+996… открывает чат, если номер не скрыт в настройках Telegram).
+    telegram: "+996506707767",
     instagram: "lumi.vinetka",
     phoneDisplay: "+996 506 707 767",
     email: "lumiprod2026@gmail.com",
     city: "Бишкек",
   },
+  // Аналитика: впишите номер счётчика Яндекс.Метрики и/или ID Google Analytics (G-XXXXXXX).
+  // Пусто — счётчик не подключается. Цели: lead, whatsapp, telegram, phone, to_vinetka.
+  analytics: { yandexMetrika: "", googleAnalytics: "" },
+
   // Сайт выпускных альбомов — ссылка в шапке и подвале.
   vinetkaSite: "https://lumi.kg/",
 
   currency: "сом",
 
   hero: [
-    { img: "img/work/ev-dance.jpg", label: "Танцы на вечеринке" },
-    { img: "img/work/food-burger.jpg", label: "Съёмка бургера для меню" },
-    { img: "img/work/st-cream.jpg", label: "Рекламная съёмка косметики" },
+    { img: "img/work/ev-dance.webp", label: "Танцы на вечеринке" },
+    { img: "img/work/food-burger.webp", label: "Съёмка бургера для меню" },
+    { img: "img/work/st-cream.webp", label: "Рекламная съёмка косметики" },
   ],
 
   advantages: [
@@ -35,16 +43,16 @@ window.PROD = {
 
   // Направления — как в портфолио baijanovphoto.com. id попадает в заявку в CRM.
   services: [
-    { id: "events", title: "Мероприятия", text: "Дни рождения, корпоративы, свадьбы, презентации. Счастливые моменты — профессионалам.", price: 3500, unit: "за час", img: "img/work/ev-party-group.jpg" },
-    { id: "studio", title: "Студийная и рекламная", text: "Портреты, рекламные кадры с моделями и продуктом, контент для соцсетей бренда.", price: null, img: "img/work/st-window.jpg" },
-    { id: "food", title: "Food-съёмка", text: "Вкусные фото для меню и соцсетей ресторана — залог успеха заведения.", price: null, img: "img/work/food-pour.jpg" },
-    { id: "product", title: "Предметная съёмка", text: "Бутылки, упаковка, аксессуары — для брендов, каталогов и рекламы.", price: null, img: "img/work/prod-whisky.jpg" },
-    { id: "marketplace", title: "Для маркетплейсов", text: "Информативные и продающие фото товара — на модели и на чистом фоне.", price: null, img: "img/work/mp-grey.jpg" },
-    { id: "interior", title: "Интерьеры", text: "Отели и квартиры — фото, готовые для Booking и Airbnb. Аэросъёмка по запросу.", price: null, img: "img/work/int-lounge.jpg" },
-    { id: "video", title: "Видеосъёмка", text: "Репортажные ролики, полная запись мероприятия, контент для Reels.", price: 4500, unit: "за час", img: "img/work/ev-speaker.jpg" },
-    { id: "drone", title: "Съёмка с дрона", text: "Фото и видео с высоты: здание, площадка, общий кадр всех гостей.", price: 4500, unit: "за час", img: "img/work/int-hotel.jpg" },
+    { id: "events", title: "Мероприятия", text: "Дни рождения, корпоративы, свадьбы, презентации. Счастливые моменты — профессионалам.", price: 3500, unit: "за час", img: "img/work/ev-party-group.webp" },
+    { id: "studio", title: "Студийная и рекламная", text: "Портреты, рекламные кадры с моделями и продуктом, контент для соцсетей бренда.", price: null, img: "img/work/st-window.webp" },
+    { id: "food", title: "Food-съёмка", text: "Вкусные фото для меню и соцсетей ресторана — залог успеха заведения.", price: null, img: "img/work/food-pour.webp" },
+    { id: "product", title: "Предметная съёмка", text: "Бутылки, упаковка, аксессуары — для брендов, каталогов и рекламы.", price: null, img: "img/work/prod-whisky.webp" },
+    { id: "marketplace", title: "Для маркетплейсов", text: "Информативные и продающие фото товара — на модели и на чистом фоне.", price: null, img: "img/work/mp-grey.webp" },
+    { id: "interior", title: "Интерьеры", text: "Отели и квартиры — фото, готовые для Booking и Airbnb. Аэросъёмка по запросу.", price: null, img: "img/work/int-lounge.webp" },
+    { id: "video", title: "Видеосъёмка", text: "Репортажные ролики, полная запись мероприятия, контент для Reels.", price: 4500, unit: "за час", img: "img/work/ev-speaker.webp" },
+    { id: "drone", title: "Съёмка с дрона", text: "Фото и видео с высоты: здание, площадка, общий кадр всех гостей.", price: 4500, unit: "за час", img: "img/work/int-hotel.webp" },
     // Карточка-ссылка: ведёт на сайт виньеток, в форму заявки не попадает.
-    { id: "albums", title: "Выпускные альбомы", text: "Школьные и вузовские альбомы и виньетки под ключ: съёмка, дизайн и печать. Цены, шаблоны и калькулятор — на отдельном сайте.", price: null, img: "img/work/alb-books.jpg", href: "https://lumi.kg/", linkText: "Перейти на lumi.kg ↗" },
+    { id: "albums", title: "Выпускные альбомы", text: "Школьные и вузовские альбомы и виньетки под ключ: съёмка, дизайн и печать. Цены, шаблоны и калькулятор — на отдельном сайте.", price: null, img: "img/work/alb-books.webp", href: "https://lumi.kg/", linkText: "Перейти на lumi.kg ↗" },
   ],
 
   // Команда — блок «О нас». img пустой — карточка без фото.
@@ -68,41 +76,41 @@ window.PROD = {
     { id: "interior", name: "Интерьеры" },
   ],
   portfolio: [
-    { cat: "events", img: "img/work/ev-dance.jpg", label: "Вечеринка" },
-    { cat: "food", img: "img/work/food-burger.jpg", label: "Бургер для меню" },
-    { cat: "studio", img: "img/work/st-dancer.jpg", label: "Студийный портрет" },
-    { cat: "interior", img: "img/work/int-restaurant.jpg", label: "Ресторан" },
-    { cat: "events", img: "img/work/ev-fun.jpg", label: "День рождения" },
-    { cat: "product", img: "img/work/prod-singleton.jpg", label: "Виски — реклама" },
-    { cat: "events", img: "img/work/ev-table.jpg", label: "Детали банкета" },
-    { cat: "studio", img: "img/work/st-cream.jpg", label: "Реклама косметики" },
-    { cat: "food", img: "img/work/food-cocktail.jpg", label: "Коктейль" },
-    { cat: "events", img: "img/work/ev-baby.jpg", label: "Первый день рождения" },
-    { cat: "interior", img: "img/work/int-living.jpg", label: "Апартаменты" },
-    { cat: "events", img: "img/work/ev-kpmg.jpg", label: "Корпоратив" },
-    { cat: "product", img: "img/work/prod-wine.jpg", label: "Вино на баре" },
-    { cat: "studio", img: "img/work/st-reader.jpg", label: "Деловой портрет" },
-    { cat: "marketplace", img: "img/work/mp-grey.jpg", label: "Одежда на модели" },
-    { cat: "food", img: "img/work/food-rolls.jpg", label: "Роллы" },
-    { cat: "events", img: "img/work/ev-couple.jpg", label: "Love story" },
-    { cat: "interior", img: "img/work/int-lounge.jpg", label: "Лаунж-зона" },
-    { cat: "events", img: "img/work/ev-speaker.jpg", label: "Презентация" },
-    { cat: "food", img: "img/work/food-coffee.jpg", label: "Холодный кофе" },
-    { cat: "product", img: "img/work/prod-menus.jpg", label: "Меню из дерева" },
-    { cat: "studio", img: "img/work/st-man-bw.jpg", label: "Чёрно-белый портрет" },
-    { cat: "events", img: "img/work/ev-decor.jpg", label: "Фотозона" },
-    { cat: "food", img: "img/work/food-steak.jpg", label: "Стейк" },
-    { cat: "interior", img: "img/work/int-hall.jpg", label: "Зал ресторана" },
-    { cat: "events", img: "img/work/ev-dinner.jpg", label: "Ужин" },
-    { cat: "product", img: "img/work/prod-glass.jpg", label: "Напиток на белом" },
-    { cat: "studio", img: "img/work/st-jar.jpg", label: "Бьюти-съёмка" },
-    { cat: "marketplace", img: "img/work/mp-black.jpg", label: "Карточка товара" },
-    { cat: "events", img: "img/work/ev-cake.jpg", label: "Торт" },
-    { cat: "food", img: "img/work/food-salt.jpg", label: "Динамика на кухне" },
-    { cat: "interior", img: "img/work/int-room.jpg", label: "Гостиная" },
-    { cat: "events", img: "img/work/ev-wedding-sign.jpg", label: "Свадьба" },
-    { cat: "events", img: "img/work/ev-friends.jpg", label: "Гости вечера" },
-    { cat: "marketplace", img: "img/work/mp-back.jpg", label: "Вид со спины" },
+    { cat: "events", img: "img/work/ev-dance.webp", label: "Вечеринка" },
+    { cat: "food", img: "img/work/food-burger.webp", label: "Бургер для меню" },
+    { cat: "studio", img: "img/work/st-dancer.webp", label: "Студийный портрет" },
+    { cat: "interior", img: "img/work/int-restaurant.webp", label: "Ресторан" },
+    { cat: "events", img: "img/work/ev-fun.webp", label: "День рождения" },
+    { cat: "product", img: "img/work/prod-singleton.webp", label: "Виски — реклама" },
+    { cat: "events", img: "img/work/ev-table.webp", label: "Детали банкета" },
+    { cat: "studio", img: "img/work/st-cream.webp", label: "Реклама косметики" },
+    { cat: "food", img: "img/work/food-cocktail.webp", label: "Коктейль" },
+    { cat: "events", img: "img/work/ev-baby.webp", label: "Первый день рождения" },
+    { cat: "interior", img: "img/work/int-living.webp", label: "Апартаменты" },
+    { cat: "events", img: "img/work/ev-kpmg.webp", label: "Корпоратив" },
+    { cat: "product", img: "img/work/prod-wine.webp", label: "Вино на баре" },
+    { cat: "studio", img: "img/work/st-reader.webp", label: "Деловой портрет" },
+    { cat: "marketplace", img: "img/work/mp-grey.webp", label: "Одежда на модели" },
+    { cat: "food", img: "img/work/food-rolls.webp", label: "Роллы" },
+    { cat: "events", img: "img/work/ev-couple.webp", label: "Love story" },
+    { cat: "interior", img: "img/work/int-lounge.webp", label: "Лаунж-зона" },
+    { cat: "events", img: "img/work/ev-speaker.webp", label: "Презентация" },
+    { cat: "food", img: "img/work/food-coffee.webp", label: "Холодный кофе" },
+    { cat: "product", img: "img/work/prod-menus.webp", label: "Меню из дерева" },
+    { cat: "studio", img: "img/work/st-man-bw.webp", label: "Чёрно-белый портрет" },
+    { cat: "events", img: "img/work/ev-decor.webp", label: "Фотозона" },
+    { cat: "food", img: "img/work/food-steak.webp", label: "Стейк" },
+    { cat: "interior", img: "img/work/int-hall.webp", label: "Зал ресторана" },
+    { cat: "events", img: "img/work/ev-dinner.webp", label: "Ужин" },
+    { cat: "product", img: "img/work/prod-glass.webp", label: "Напиток на белом" },
+    { cat: "studio", img: "img/work/st-jar.webp", label: "Бьюти-съёмка" },
+    { cat: "marketplace", img: "img/work/mp-black.webp", label: "Карточка товара" },
+    { cat: "events", img: "img/work/ev-cake.webp", label: "Торт" },
+    { cat: "food", img: "img/work/food-salt.webp", label: "Динамика на кухне" },
+    { cat: "interior", img: "img/work/int-room.webp", label: "Гостиная" },
+    { cat: "events", img: "img/work/ev-wedding-sign.webp", label: "Свадьба" },
+    { cat: "events", img: "img/work/ev-friends.webp", label: "Гости вечера" },
+    { cat: "marketplace", img: "img/work/mp-back.webp", label: "Вид со спины" },
   ],
 
   // Цены. Меняйте здесь — на сайте обновится само.

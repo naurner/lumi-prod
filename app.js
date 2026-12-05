@@ -2,25 +2,73 @@
   const P = window.PROD;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const money = (n) => Math.round(n).toLocaleString("ru-RU") + " " + P.currency;
+  const money = (n) => Math.round(n).toLocaleString(P.locale || "ru-RU") + " " + P.currency;
+  // Подписи интерфейса. Русские — по умолчанию, английская версия (en/content.js) переопределяет их в P.ui.
+  const T = Object.assign({
+    from: "от", onRequest: "Цена — по задаче", order: "Заказать →", more: "Подробнее ↗", unknown: "Пока не знаю",
+    errName: "Как к вам обращаться?", errPhone: "Нужен номер, по которому можно перезвонить",
+    sending: "Отправляем…", submit: "Отправить заявку",
+    fail: "Не получилось отправить заявку. Попробуйте ещё раз или", failLink: "напишите нам в WhatsApp",
+    waHello: "Здравствуйте! Хочу обсудить съёмку.", waOrder: "Здравствуйте! Хочу заказать съёмку: ",
+    footer: "Фото- и видеосъёмка мероприятий и бизнеса.", noDate: "дата не указана", leadType: "LUMI Prod (prod.lumi.kg)",
+  }, P.ui);
+  // Фото: img/work/x.webp — большое (1600px, для лайтбокса), img/work/s/x.webp — маленькое (720px, для сетки).
+  const big = (p) => (P.assetBase || "") + p;
+  const small = (p) => big(p.replace("img/work/", "img/work/s/"));
+
+  // ---------- Аналитика: включается, когда в content.js вписаны номера счётчиков ----------
+  const AN = P.analytics || {};
+  if (AN.yandexMetrika) {
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(AN.yandexMetrika, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  }
+  if (AN.googleAnalytics) {
+    const g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=" + AN.googleAnalytics;
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", AN.googleAnalytics);
+  }
+  // Цели: заявка, клик в WhatsApp / Telegram / телефон, переход на lumi.kg.
+  const goal = (name) => {
+    try {
+      if (AN.yandexMetrika && window.ym) ym(AN.yandexMetrika, "reachGoal", name);
+      if (AN.googleAnalytics && window.gtag) gtag("event", name);
+    } catch (e) {}
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    if (a.href.includes("wa.me")) goal("whatsapp");
+    else if (a.href.includes("t.me")) goal("telegram");
+    else if (a.href.startsWith("tel:")) goal("phone");
+    else if (a.href.includes("lumi.kg") && !a.href.includes("prod.lumi.kg")) goal("to_vinetka");
+  });
 
   // ---------- Главный экран ----------
   $("heroCollage").innerHTML = P.hero
-    .map((h, i) => `<img class="hero__ph hero__ph--${i + 1}" src="${esc(h.img)}" alt="${esc(h.label)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`)
+    .map((h, i) => `<img class="hero__ph hero__ph--${i + 1}" src="${esc(i === 0 ? big(h.img) : small(h.img))}" alt="${esc(h.label)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`)
     .join("");
   $("advantages").innerHTML = P.advantages.map((a) => `<li><strong>${esc(a.title)}</strong><span>${esc(a.text)}</span></li>`).join("");
 
   // ---------- Услуги ----------
   $("serviceList").innerHTML = P.services
     .map((s) => `<article class="svc${s.href ? " svc--ext" : ""}">
-        <div class="svc__ph"><img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy"></div>
+        <div class="svc__ph"><img src="${esc(small(s.img))}" alt="${esc(s.title)}" loading="lazy"></div>
         <div class="svc__body">
           <h3>${esc(s.title)}</h3>
           <p>${esc(s.text)}</p>
-          ${s.href ? "" : `<p class="svc__price">${s.price ? `от ${money(s.price)} <small>${esc(s.unit || "")}</small>` : "Цена — по задаче"}</p>`}
+          ${s.href ? "" : `<p class="svc__price">${s.price ? `${T.from} ${money(s.price)} <small>${esc(s.unit || "")}</small>` : T.onRequest}</p>`}
           ${s.href
-            ? `<a class="btn btn--ghost btn--small svc__ext" href="${esc(s.href)}">${esc(s.linkText || "Подробнее ↗")}</a>`
-            : `<a class="svc__link" href="#request" data-service="${esc(s.id)}">Заказать →</a>`}
+            ? `<a class="btn btn--ghost btn--small svc__ext" href="${esc(s.href)}">${esc(s.linkText || T.more)}</a>`
+            : `<a class="svc__link" href="#request" data-service="${esc(s.id)}">${esc(T.order)}</a>`}
         </div>
       </article>`)
     .join("");
@@ -39,7 +87,7 @@
     const visible = expanded ? shown : shown.slice(0, PAGE);
     $("moreBtn").hidden = visible.length >= shown.length;
     $("gallery").innerHTML = visible
-      .map((p, i) => `<button class="gal" data-i="${i}" aria-label="${esc(p.label)}"><img src="${esc(p.img)}" alt="${esc(p.label)}" loading="lazy"></button>`)
+      .map((p, i) => `<button class="gal" data-i="${i}" aria-label="${esc(p.label)}"><img src="${esc(small(p.img))}" alt="${esc(p.label)}" loading="lazy"></button>`)
       .join("");
     document.querySelectorAll("#filters button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === current));
   }
@@ -87,8 +135,10 @@
   // ---------- Контакты ----------
   const K = P.contacts;
   const wa = (text) => `https://wa.me/${K.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
-  $("waLink").href = wa("Здравствуйте! Хочу обсудить съёмку.");
-  $("footerCity").textContent = `Фото- и видеосъёмка мероприятий и бизнеса. ${K.city}`;
+  $("waLink").href = wa(T.waHello);
+  $("footerCity").textContent = `${T.footer} ${K.city}`;
+  const tg = `https://t.me/${K.telegram}`;
+  ["tgLink", "footerTg"].forEach((id) => ($(id).href = tg));
   $("footerPhone").href = `tel:+${K.whatsapp}`;
   $("footerPhone").textContent = K.phoneDisplay;
   $("footerWa").href = wa();
@@ -100,9 +150,9 @@
   ["navVinetka", "vinetkaCta", "footerVinetka"].forEach((id) => ($(id).href = P.vinetkaSite));
 
   // ---------- Заявка ----------
-  const serviceName = (id) => (P.services.find((s) => s.id === id) || {}).title || "Пока не знаю";
+  const serviceName = (id) => (P.services.find((s) => s.id === id) || {}).title || T.unknown;
   $("f-service").innerHTML =
-    P.services.filter((s) => !s.href).map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("") + `<option value="">Пока не знаю</option>`;
+    P.services.filter((s) => !s.href).map((s) => `<option value="${s.id}">${esc(s.title)}</option>`).join("") + `<option value="">${esc(T.unknown)}</option>`;
 
   document.addEventListener("click", (e) => {
     const pick = e.target.closest("[data-service]");
@@ -112,8 +162,8 @@
   });
 
   const rules = {
-    name: (v) => (v ? "" : "Как к вам обращаться?"),
-    phone: (v) => (v.replace(/\D/g, "").length >= 9 ? "" : "Нужен номер, по которому можно перезвонить"),
+    name: (v) => (v ? "" : T.errName),
+    phone: (v) => (v.replace(/\D/g, "").length >= 9 ? "" : T.errPhone),
   };
   let submitted = false;
   function checkField(input) {
@@ -148,31 +198,32 @@
       name: f.name.value.trim(),
       phone: f.phone.value.trim(),
       school: "LUMI Prod — " + service,
-      grade: date || "дата не указана",
+      grade: date || T.noDate,
       count: "",
-      type: "LUMI Prod (prod.lumi.kg)",
+      type: T.leadType,
       estimate: comment,
       website: f.website.value,
     };
     const btn = $("formSubmit");
     btn.disabled = true;
-    btn.textContent = "Отправляем…";
+    btn.textContent = T.sending;
     try {
       if (!P.crmEndpoint) throw new Error("crmEndpoint не задан в content.js");
       // text/plain — без CORS-preflight, который Apps Script не поддерживает.
       const res = await fetch(P.crmEndpoint, { method: "POST", body: JSON.stringify(payload) });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "CRM отклонила заявку");
+      goal("lead");
       f.hidden = true;
       $("formDone").hidden = false;
       $("formDone").focus();
     } catch (err) {
       console.error(err);
       $("formError").innerHTML =
-        `Не получилось отправить заявку. Попробуйте ещё раз или <a href="${wa("Здравствуйте! Хочу заказать съёмку: " + service + (date ? ", " + date : ""))}" target="_blank" rel="noopener">напишите нам в WhatsApp</a>.`;
+        `${esc(T.fail)} <a href="${wa(T.waOrder + service + (date ? ", " + date : ""))}" target="_blank" rel="noopener">${esc(T.failLink)}</a>.`;
     } finally {
       btn.disabled = false;
-      btn.textContent = "Отправить заявку";
+      btn.textContent = T.submit;
     }
   });
 
@@ -188,7 +239,7 @@
   function showLb(i) {
     lbIndex = (i + shown.length) % shown.length;
     const p = shown[lbIndex];
-    $("lightboxImg").src = p.img;
+    $("lightboxImg").src = big(p.img);
     $("lightboxImg").alt = p.label;
     $("lightboxCaption").textContent = `${p.label} · ${lbIndex + 1} / ${shown.length}`;
   }

@@ -8,11 +8,37 @@
   <meta property="og:title" content="LUMI Prod — фото и видео в Бишкеке">
   <meta property="og:description" content="Мероприятия, портреты, еда, предметка, интерьеры. Фотограф, видеограф и дрон.">
   <meta property="og:image" content="https://prod.lumi.kg/img/work/ev-party-group.jpg">
+  <meta property="og:url" content="https://prod.lumi.kg/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://prod.lumi.kg/">
+  <link rel="alternate" hreflang="ru" href="https://prod.lumi.kg/">
+  <link rel="alternate" hreflang="en" href="https://prod.lumi.kg/en/">
+  <link rel="alternate" hreflang="x-default" href="https://prod.lumi.kg/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "LUMI Prod",
+    "description": "Фото- и видеосъёмка мероприятий и бизнеса в Бишкеке: мероприятия, студийная и рекламная, food, предметная, для маркетплейсов, интерьеры, видео и дрон.",
+    "url": "https://prod.lumi.kg/",
+    "image": "https://prod.lumi.kg/img/work/ev-party-group.jpg",
+    "logo": "https://prod.lumi.kg/img/logo.svg",
+    "telephone": "+996506707767",
+    "email": "lumiprod2026@gmail.com",
+    "priceRange": "от 3500 сом/час",
+    "address": { "@type": "PostalAddress", "addressLocality": "Бишкек", "addressCountry": "KG" },
+    "areaServed": { "@type": "City", "name": "Бишкек" },
+    "sameAs": ["https://lumi.kg/"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="watermark" aria-hidden="true"><span>L</span><span>U</span><span>M</span><span>I</span></div>
@@ -28,6 +54,7 @@
         <a href="#about">О нас</a>
         <a href="#faq">Вопросы</a>
         <a class="nav__ext" id="navVinetka" href="https://lumi.kg/">Выпускные альбомы ↗</a>
+        <a class="nav__lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       </nav>
       <a class="btn btn--small nav__cta" href="#request"><span class="nav__cta-long">Оставить заявку</span><span class="nav__cta-short">Заявка</span></a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><span></span></button>
@@ -128,7 +155,7 @@
       </form>
       <div class="form form--done" id="formDone" hidden tabindex="-1">
         <h3>Заявка отправлена</h3>
-        <p>Перезвоним в течение дня. Если удобнее — напишите нам в WhatsApp или Instagram.</p>
+        <p>Перезвоним в течение дня. Если удобнее — напишите нам в WhatsApp или Telegram.</p>
       </div>
     </section>
 
@@ -161,6 +188,7 @@
         <div class="cta-final__actions">
           <a class="btn" id="vinetkaCta" href="https://lumi.kg/">Перейти на lumi.kg</a>
           <a class="btn btn--ghost" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--ghost" id="tgLink" target="_blank" rel="noopener">Telegram</a>
         </div>
       </div>
     </section>
@@ -182,6 +210,7 @@
     <div class="footer__contacts">
       <a id="footerPhone"></a>
       <a id="footerWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="footerTg" target="_blank" rel="noopener">Telegram</a>
       <a id="footerIg" target="_blank" rel="noopener"></a>
       <a id="footerEmail"></a>
     </div>
@@ -196,7 +225,7 @@
     <p id="lightboxCaption"></p>
   </dialog>
 
-  <script src="content.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="content.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
