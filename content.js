@@ -21,7 +21,7 @@ window.PROD = {
   },
   // Аналитика: ID Google Analytics (G-XXXXXXX).
   // Пусто — счётчик не подключается. Цели: lead, whatsapp, telegram, phone, to_vinetka.
-  analytics: { googleAnalytics: "" },
+  analytics: { googleAnalytics: "G-31GVLLRGG0" },
 
   // Сайт выпускных альбомов — ссылка в шапке и подвале.
   vinetkaSite: "https://lumi.kg/",

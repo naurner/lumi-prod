@@ -17,7 +17,7 @@ window.PROD = {
     email: "lumiprod2026@gmail.com",
     city: "Bishkek, Kyrgyzstan",
   },
-  analytics: { googleAnalytics: "" },
+  analytics: { googleAnalytics: "G-31GVLLRGG0" },
   vinetkaSite: "https://lumi.kg/",
 
   // Interface labels (the Russian ones are defaults in app.js).
