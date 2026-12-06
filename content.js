@@ -43,37 +43,34 @@ window.PROD = {
 
   // Направления — как в портфолио baijanovphoto.com. id попадает в заявку в CRM.
   services: [
-    { id: "events", title: "Мероприятия", text: "Дни рождения, корпоративы, свадьбы, презентации. Счастливые моменты — профессионалам.", price: 3500, unit: "за час", img: "img/work/ev-party-group.webp" },
-    { id: "studio", title: "Студийная и рекламная", text: "Портреты, рекламные кадры с моделями и продуктом, контент для соцсетей бренда.", price: null, img: "img/work/st-window.webp" },
-    { id: "food", title: "Food-съёмка", text: "Вкусные фото для меню и соцсетей ресторана — залог успеха заведения.", price: null, img: "img/work/food-pour.webp" },
-    { id: "product", title: "Предметная съёмка", text: "Бутылки, упаковка, аксессуары — для брендов, каталогов и рекламы.", price: null, img: "img/work/prod-whisky.webp" },
-    { id: "marketplace", title: "Для маркетплейсов", text: "Информативные и продающие фото товара — на модели и на чистом фоне.", price: null, img: "img/work/mp-grey.webp" },
-    { id: "interior", title: "Интерьеры", text: "Отели и квартиры — фото, готовые для Booking и Airbnb. Аэросъёмка по запросу.", price: null, img: "img/work/int-lounge.webp" },
+    { id: "events", title: "Мероприятия", text: "Дни рождения, корпоративы, свадьбы, презентации. Счастливые моменты — профессионалам.", price: 3500, unit: "за час", img: "img/work/ev-party-group.webp", collection: "https://baijanovphoto.com/events" },
+    { id: "studio", title: "Студийная и рекламная", text: "Портреты, рекламные кадры с моделями и продуктом, контент для соцсетей бренда.", price: null, img: "img/work/st-window.webp", collection: "https://baijanovphoto.com/studio" },
+    { id: "food", title: "Food-съёмка", text: "Вкусные фото для меню и соцсетей ресторана — залог успеха заведения.", price: null, img: "img/work/food-pour.webp", collection: "https://baijanovphoto.com/Food" },
+    { id: "product", title: "Предметная съёмка", text: "Бутылки, упаковка, аксессуары — для брендов, каталогов и рекламы.", price: null, img: "img/work/prod-whisky.webp", collection: "https://baijanovphoto.com/predmetnye" },
+    { id: "marketplace", title: "Для маркетплейсов", text: "Информативные и продающие фото товара — на модели и на чистом фоне.", price: null, img: "img/work/mp-grey.webp", collection: "https://baijanovphoto.com/marketplace" },
+    { id: "interior", title: "Интерьеры", text: "Отели и квартиры — фото, готовые для Booking и Airbnb. Аэросъёмка по запросу.", price: null, img: "img/work/int-lounge.webp", collection: "https://baijanovphoto.com/interernye-airbnb-booking-" },
     { id: "video", title: "Видеосъёмка", text: "Репортажные ролики, полная запись мероприятия, контент для Reels.", price: 4500, unit: "за час", img: "img/work/ev-speaker.webp" },
     { id: "drone", title: "Съёмка с дрона", text: "Фото и видео с высоты: здание, площадка, общий кадр всех гостей.", price: 4500, unit: "за час", img: "img/work/int-hotel.webp" },
     // Карточка-ссылка: ведёт на сайт виньеток, в форму заявки не попадает.
     { id: "albums", title: "Выпускные альбомы", text: "Школьные и вузовские альбомы и виньетки под ключ: съёмка, дизайн и печать. Цены, шаблоны и калькулятор — на отдельном сайте.", price: null, img: "img/work/alb-books.webp", href: "https://lumi.kg/", linkText: "Перейти на lumi.kg ↗" },
   ],
 
-  // Команда — блок «О нас». img пустой — карточка без фото.
+  // Блок «О нас». team — список людей (имя, роль); пустой — список не показывается.
   about: {
-    title: "Фотограф Эльдияр Байжанов и команда",
-    text: "Снимаем больше 8 лет. Эльдияр — резидент фотопортала kipyat.com. Вместе с командой фотографов и видеографов берём на себя съёмку любого масштаба: от предметки в студии до корпоратива на сотни гостей.",
-    team: [
-      { name: "Эльдияр Байжанов", role: "Фотограф, руководитель LUMI" },
-      { name: "Илья Орлов", role: "Фотограф" },
-    ],
+    title: "Команда LUMI Prod",
+    text: "Снимаем больше 8 лет. Команда фотографов и видеографов LUMI берёт на себя съёмку любого масштаба: от предметки в студии до корпоратива на сотни гостей.",
+    team: [],
   },
 
   // Портфолио. cat — для фильтра: events | studio | food | product | marketplace | interior
   categories: [
-    { id: "all", name: "Все" },
-    { id: "events", name: "Мероприятия" },
-    { id: "studio", name: "Студия и реклама" },
-    { id: "food", name: "Еда" },
-    { id: "product", name: "Предметка" },
-    { id: "marketplace", name: "Маркетплейсы" },
-    { id: "interior", name: "Интерьеры" },
+    { id: "all", name: "Все", collection: "https://baijanovphoto.com/" },
+    { id: "events", name: "Мероприятия", collection: "https://baijanovphoto.com/events" },
+    { id: "studio", name: "Студия и реклама", collection: "https://baijanovphoto.com/studio" },
+    { id: "food", name: "Еда", collection: "https://baijanovphoto.com/Food" },
+    { id: "product", name: "Предметка", collection: "https://baijanovphoto.com/predmetnye" },
+    { id: "marketplace", name: "Маркетплейсы", collection: "https://baijanovphoto.com/marketplace" },
+    { id: "interior", name: "Интерьеры", collection: "https://baijanovphoto.com/interernye-airbnb-booking-" },
   ],
   portfolio: [
     { cat: "events", img: "img/work/ev-dance.webp", label: "Вечеринка" },

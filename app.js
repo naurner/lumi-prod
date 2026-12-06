@@ -10,7 +10,8 @@
     sending: "Отправляем…", submit: "Отправить заявку",
     fail: "Не получилось отправить заявку. Попробуйте ещё раз или", failLink: "напишите нам в WhatsApp",
     waHello: "Здравствуйте! Хочу обсудить съёмку.", waOrder: "Здравствуйте! Хочу заказать съёмку: ",
-    footer: "Фото- и видеосъёмка мероприятий и бизнеса.", noDate: "дата не указана", leadType: "LUMI Prod (prod.lumi.kg)",
+    footer: "Фото- и видеосъёмка мероприятий и бизнеса.",
+    allWorks: "Все работы ↗", collection: "Вся коллекция", collectionAll: "Все наши работы", noDate: "дата не указана", leadType: "LUMI Prod (prod.lumi.kg)",
   }, P.ui);
   // Фото: img/work/x.webp — большое (1600px, для лайтбокса), img/work/s/x.webp — маленькое (720px, для сетки).
   const big = (p) => (P.assetBase || "") + p;
@@ -52,14 +53,16 @@
   // ---------- Услуги ----------
   $("serviceList").innerHTML = P.services
     .map((s) => `<article class="svc${s.href ? " svc--ext" : ""}">
-        <div class="svc__ph"><img src="${esc(small(s.img))}" alt="${esc(s.title)}" loading="lazy"></div>
+        ${s.collection || s.href
+          ? `<a class="svc__ph" href="${esc(s.collection || s.href)}"${s.collection ? ' target="_blank" rel="noopener"' : ""}><img src="${esc(small(s.img))}" alt="${esc(s.title)}" loading="lazy"></a>`
+          : `<div class="svc__ph"><img src="${esc(small(s.img))}" alt="${esc(s.title)}" loading="lazy"></div>`}
         <div class="svc__body">
           <h3>${esc(s.title)}</h3>
           <p>${esc(s.text)}</p>
           ${s.href ? "" : `<p class="svc__price">${s.price ? `${T.from} ${money(s.price)} <small>${esc(s.unit || "")}</small>` : T.onRequest}</p>`}
           ${s.href
             ? `<a class="btn btn--ghost btn--small svc__ext" href="${esc(s.href)}">${esc(s.linkText || T.more)}</a>`
-            : `<a class="svc__link" href="#request" data-service="${esc(s.id)}">${esc(T.order)}</a>`}
+            : `<div class="svc__links"><a class="svc__link" href="#request" data-service="${esc(s.id)}">${esc(T.order)}</a>${s.collection ? `<a class="svc__link svc__link--muted" href="${esc(s.collection)}" target="_blank" rel="noopener">${esc(T.allWorks)}</a>` : ""}</div>`}
         </div>
       </article>`)
     .join("");
@@ -77,6 +80,13 @@
     shown = P.portfolio.filter((p) => current === "all" || p.cat === current);
     const visible = expanded ? shown : shown.slice(0, PAGE);
     $("moreBtn").hidden = visible.length >= shown.length;
+    // Полная коллекция выбранного направления — на baijanovphoto.com
+    const cat = P.categories.find((c) => c.id === current) || {};
+    $("collectionLink").hidden = !cat.collection;
+    if (cat.collection) {
+      $("collectionLink").href = cat.collection;
+      $("collectionLink").textContent = current === "all" ? `${T.collectionAll} ↗` : `${T.collection} «${cat.name}» ↗`;
+    }
     $("gallery").innerHTML = visible
       .map((p, i) => `<button class="gal" data-i="${i}" aria-label="${esc(p.label)}"><img src="${esc(small(p.img))}" alt="${esc(p.label)}" loading="lazy"></button>`)
       .join("");
@@ -115,12 +125,36 @@
   $("steps").innerHTML = P.steps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("");
   $("faqList").innerHTML = P.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
 
+  // ---------- Разметка для Google: вопросы-ответы и услуги ----------
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: P.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: P.services.filter((s) => !s.href).map((s, i) => ({
+        "@type": "ListItem", position: i + 1,
+        item: Object.assign(
+          { "@type": "Service", name: s.title, description: s.text, areaServed: P.contacts.city, provider: { "@type": "ProfessionalService", name: "LUMI Prod" } },
+          s.price ? { offers: { "@type": "Offer", price: s.price, priceCurrency: "KGS" } } : {}
+        ),
+      })),
+    },
+  ]);
+  document.head.appendChild(ld);
+
   // ---------- О нас ----------
   const A = P.about;
   if (A) {
     $("aboutTitle").textContent = A.title;
     $("aboutText").textContent = A.text;
-    $("aboutTeam").innerHTML = A.team.map((m) => `<li><strong>${esc(m.name)}</strong><span>${esc(m.role)}</span></li>`).join("");
+    $("aboutTeam").hidden = !(A.team && A.team.length);
+    $("aboutTeam").innerHTML = (A.team || []).map((m) => `<li><strong>${esc(m.name)}</strong><span>${esc(m.role)}</span></li>`).join("");
   } else $("about").hidden = true;
 
   // ---------- Контакты ----------

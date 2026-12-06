@@ -27,7 +27,7 @@ window.PROD = {
     sending: "Sending…", submit: "Send request",
     fail: "Could not send the request. Please try again or", failLink: "message us on WhatsApp",
     waHello: "Hello! I'd like to discuss a shoot.", waOrder: "Hello! I'd like to book a shoot: ",
-    footer: "Photo and video production for events and business.", noDate: "date not set", leadType: "LUMI Prod EN (prod.lumi.kg/en)",
+    footer: "Photo and video production for events and business.", allWorks: "All work ↗", collection: "Full collection", collectionAll: "All our work", noDate: "date not set", leadType: "LUMI Prod EN (prod.lumi.kg/en)",
   },
 
   hero: [
@@ -44,34 +44,31 @@ window.PROD = {
   ],
 
   services: [
-    { id: "events", title: "Events", text: "Birthdays, corporate parties, weddings, presentations. Leave your happy moments to professionals.", price: 3500, unit: "per hour", img: "img/work/ev-party-group.webp" },
-    { id: "studio", title: "Studio & commercial", text: "Portraits, advertising shots with models and products, content for brand social media.", price: null, img: "img/work/st-window.webp" },
-    { id: "food", title: "Food photography", text: "Appetizing photos for restaurant menus and social media.", price: null, img: "img/work/food-pour.webp" },
-    { id: "product", title: "Product photography", text: "Bottles, packaging, accessories — for brands, catalogues and ads.", price: null, img: "img/work/prod-whisky.webp" },
-    { id: "marketplace", title: "Marketplace photos", text: "Informative, selling product photos — on a model or on a clean background.", price: null, img: "img/work/mp-grey.webp" },
-    { id: "interior", title: "Interiors", text: "Hotels and apartments — photos ready for Booking and Airbnb. Aerial shots on request.", price: null, img: "img/work/int-lounge.webp" },
+    { id: "events", title: "Events", text: "Birthdays, corporate parties, weddings, presentations. Leave your happy moments to professionals.", price: 3500, unit: "per hour", img: "img/work/ev-party-group.webp", collection: "https://baijanovphoto.com/events" },
+    { id: "studio", title: "Studio & commercial", text: "Portraits, advertising shots with models and products, content for brand social media.", price: null, img: "img/work/st-window.webp", collection: "https://baijanovphoto.com/studio" },
+    { id: "food", title: "Food photography", text: "Appetizing photos for restaurant menus and social media.", price: null, img: "img/work/food-pour.webp", collection: "https://baijanovphoto.com/Food" },
+    { id: "product", title: "Product photography", text: "Bottles, packaging, accessories — for brands, catalogues and ads.", price: null, img: "img/work/prod-whisky.webp", collection: "https://baijanovphoto.com/predmetnye" },
+    { id: "marketplace", title: "Marketplace photos", text: "Informative, selling product photos — on a model or on a clean background.", price: null, img: "img/work/mp-grey.webp", collection: "https://baijanovphoto.com/marketplace" },
+    { id: "interior", title: "Interiors", text: "Hotels and apartments — photos ready for Booking and Airbnb. Aerial shots on request.", price: null, img: "img/work/int-lounge.webp", collection: "https://baijanovphoto.com/interernye-airbnb-booking-" },
     { id: "video", title: "Video", text: "Event highlight films, full event recording, content for Reels.", price: 4500, unit: "per hour", img: "img/work/ev-speaker.webp" },
     { id: "drone", title: "Drone shots", text: "Photo and video from above: the building, the venue, a group shot of all guests.", price: 4500, unit: "per hour", img: "img/work/int-hotel.webp" },
     { id: "albums", title: "Graduation albums", text: "School and university yearbooks, turnkey: shoot, design and print. Prices, templates and a calculator are on a separate site (in Russian).", price: null, img: "img/work/alb-books.webp", href: "https://lumi.kg/", linkText: "Go to lumi.kg ↗" },
   ],
 
   about: {
-    title: "Photographer Eldiyar Baizhanov and team",
-    text: "We have been shooting for more than 8 years. Eldiyar is a resident of the kipyat.com photo portal. Together with our team of photographers and videographers we take on shoots of any scale — from studio product shots to corporate events with hundreds of guests.",
-    team: [
-      { name: "Eldiyar Baizhanov", role: "Photographer, head of LUMI" },
-      { name: "Ilya Orlov", role: "Photographer" },
-    ],
+    title: "The LUMI Prod team",
+    text: "We have been shooting for more than 8 years. LUMI's team of photographers and videographers takes on shoots of any scale — from studio product shots to corporate events with hundreds of guests.",
+    team: [],
   },
 
   categories: [
-    { id: "all", name: "All" },
-    { id: "events", name: "Events" },
-    { id: "studio", name: "Studio & ads" },
-    { id: "food", name: "Food" },
-    { id: "product", name: "Product" },
-    { id: "marketplace", name: "Marketplace" },
-    { id: "interior", name: "Interiors" },
+    { id: "all", name: "All", collection: "https://baijanovphoto.com/" },
+    { id: "events", name: "Events", collection: "https://baijanovphoto.com/events" },
+    { id: "studio", name: "Studio & ads", collection: "https://baijanovphoto.com/studio" },
+    { id: "food", name: "Food", collection: "https://baijanovphoto.com/Food" },
+    { id: "product", name: "Product", collection: "https://baijanovphoto.com/predmetnye" },
+    { id: "marketplace", name: "Marketplace", collection: "https://baijanovphoto.com/marketplace" },
+    { id: "interior", name: "Interiors", collection: "https://baijanovphoto.com/interernye-airbnb-booking-" },
   ],
   portfolio: [
     { cat: "events", img: "img/work/ev-dance.webp", label: "Party" },
